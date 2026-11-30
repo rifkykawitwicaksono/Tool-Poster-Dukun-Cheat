@@ -335,7 +335,7 @@ async function verifyPremium(silent=false){
   });
   const data=await response.json();
   if(!response.ok || !data.valid){
-   const activatedInThisTab = sessionStorage.getItem("dukun_cheat_activation_pending") === "1";
+   const activatedInThisTab = localStorage.getItem("dukun_cheat_activation_pending") === "1" || sessionStorage.getItem("dukun_cheat_activation_pending") === "1";
    if(activatedInThisTab){
     setPremium(true);
     $("premiumStatus").textContent="🔓 PREMIUM AKTIF — VERIFIKASI SERVER DIULANG";
@@ -346,9 +346,10 @@ async function verifyPremium(silent=false){
    return;
   }
   sessionStorage.removeItem("dukun_cheat_activation_pending");
+  localStorage.removeItem("dukun_cheat_activation_pending");
   setPremium(true);
  }catch(error){
-  const activatedInThisTab = sessionStorage.getItem("dukun_cheat_activation_pending") === "1";
+  const activatedInThisTab = localStorage.getItem("dukun_cheat_activation_pending") === "1" || sessionStorage.getItem("dukun_cheat_activation_pending") === "1";
   if(!silent && !activatedInThisTab) setPremium(false);
   if(activatedInThisTab) setPremium(true);
   $("premiumStatus").textContent=activatedInThisTab
