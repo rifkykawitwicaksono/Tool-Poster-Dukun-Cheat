@@ -58,8 +58,9 @@ form.addEventListener("submit",async(e)=>{
   const data=await response.json();
   if(!response.ok||!data.valid||!data.token)throw new Error(data.error||"Kode aktivasi gagal diverifikasi.");
   localStorage.setItem("dukun_cheat_premium_token",data.token);
-  show("Premium berhasil diaktifkan. Akses tersimpan di browser ini. Mengalihkan ke generator...",true);
-  setTimeout(()=>location.href="./index.html",1200);
+  sessionStorage.setItem("dukun_cheat_activation_pending","1");
+  show("Kode berhasil. Membuka fitur Premium...",true);
+  setTimeout(()=>location.replace("https://rifkykawitwicaksono.github.io/Tool-Poster-Dukun-Cheat/index.html"),500);
  }catch(err){show(err.message||"Tidak dapat menghubungi server. Coba lagi.")}
  finally{submit.disabled=false;submit.textContent="AKTIFKAN PREMIUM"}
 });
