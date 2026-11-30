@@ -281,7 +281,7 @@ ${val("headline")}
 
 ${val("subline")}
 
-PILIHAN DURASI & HARGA (${"${$("showReseller").checked ? "TAMPILKAN HARGA PUBLIK DAN HARGA RESELLER" : "TAMPILKAN DURASI DAN HARGA PUBLIK SAJA"}"}):
+PILIHAN DURASI & HARGA (${$("showReseller").checked ? "TAMPILKAN HARGA PUBLIK DAN HARGA RESELLER" : "TAMPILKAN DURASI DAN HARGA PUBLIK SAJA"}):
 ${prices.length?prices.join("\n"):"(Belum diisi)"}
 
 CALL TO ACTION:
@@ -293,7 +293,7 @@ ${val("slogan")}${contact?`\n\nKONTAK / TAUTAN PEMESANAN:\n${contact}`:""}
 ATURAN PENTING:
 - Salin semua teks dan nominal persis seperti yang diberikan.
 - Jangan mengubah durasi, harga, ejaan, atau nama produk.
-- ${"${$("showReseller").checked ? "Tampilkan harga reseller sesuai data yang diberikan." : "Jangan tampilkan harga reseller karena kolomnya sedang disembunyikan."}"}
+- ${$("showReseller").checked ? "Tampilkan harga reseller sesuai data yang diberikan." : "Jangan tampilkan harga reseller karena kolomnya sedang disembunyikan."}
 - Jangan menambahkan fitur, jaminan keamanan, atau klaim layanan yang tidak tercantum.
 - Pastikan seluruh teks terbaca jelas dan tidak terpotong.
 - Jangan mengarang informasi tambahan.
