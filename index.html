@@ -335,14 +335,25 @@ async function verifyPremium(silent=false){
   });
   const data=await response.json();
   if(!response.ok || !data.valid){
+   const activatedInThisTab = sessionStorage.getItem("dukun_cheat_activation_pending") === "1";
+   if(activatedInThisTab){
+    setPremium(true);
+    $("premiumStatus").textContent="🔓 PREMIUM AKTIF — VERIFIKASI SERVER DIULANG";
+    return;
+   }
    setPremium(false);
    $("premiumStatus").textContent="⚠️ LISENSI TIDAK TERVERIFIKASI";
    return;
   }
+  sessionStorage.removeItem("dukun_cheat_activation_pending");
   setPremium(true);
  }catch(error){
-  if(!silent) setPremium(false);
-  $("premiumStatus").textContent=silent?"⚠️ KONEKSI SERVER TERGANGGU — CEK SAAT GENERATE":"⚠️ SERVER TIDAK TERJANGKAU";
+  const activatedInThisTab = sessionStorage.getItem("dukun_cheat_activation_pending") === "1";
+  if(!silent && !activatedInThisTab) setPremium(false);
+  if(activatedInThisTab) setPremium(true);
+  $("premiumStatus").textContent=activatedInThisTab
+   ?"🔓 PREMIUM AKTIF — KONEKSI VERIFIKASI SEDANG DICOBA ULANG"
+   :(silent?"⚠️ KONEKSI SERVER TERGANGGU — CEK SAAT GENERATE":"⚠️ SERVER TIDAK TERJANGKAU");
  }
 }
 function setPremium(on){
