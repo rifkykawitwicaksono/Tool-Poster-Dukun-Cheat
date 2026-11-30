@@ -59,6 +59,7 @@ form.addEventListener("submit",async(e)=>{
   if(!response.ok||!data.valid||!data.token)throw new Error(data.error||"Kode aktivasi gagal diverifikasi.");
   localStorage.setItem("dukun_cheat_premium_token",data.token);
   sessionStorage.setItem("dukun_cheat_activation_pending","1");
+  localStorage.setItem("dukun_cheat_activation_pending","1");
   show("Kode berhasil. Membuka fitur Premium...",true);
   setTimeout(()=>location.replace("https://rifkykawitwicaksono.github.io/Tool-Poster-Dukun-Cheat/index.html"),500);
  }catch(err){show(err.message||"Tidak dapat menghubungi server. Coba lagi.")}
