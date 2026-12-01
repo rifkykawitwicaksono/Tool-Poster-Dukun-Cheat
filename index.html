@@ -64,6 +64,16 @@ button.secondary{background:#2a2040;border:1px solid #57427c;box-shadow:none}but
 <label for="headline">Headline promosi</label><input id="headline" value="AKSES PREMIUM">
 <label for="subline">Kalimat pendukung</label><textarea id="subline">Lagi cari software, tools, atau produk digital? Cek pilihan yang cocok buat kebutuhanmu!</textarea>
 
+<label for="palette">Palet warna poster</label><select id="palette">
+<option>Ungu neon + biru elektrik — futuristik, cyberpunk, gaming</option>
+<option>Merah + hitam — bold, agresif, gaming kompetitif</option>
+<option>Hijau neon + hitam — digital, tech, high contrast</option>
+<option>Emas + hitam — luxury, eksklusif, premium</option>
+<option>Biru es + putih — clean, modern, teknologi</option>
+<option>Oranye + hitam — energik, berani, mencolok</option>
+<option>Magenta + cyan — vaporwave, RGB, futuristik</option>
+</select>
+
 <label>Pilihan durasi & harga</label>
 <div class="price-head reseller-hidden" id="priceHead"><span>Durasi</span><span>Harga Publik</span><span>Harga Reseller</span><span></span></div>
 <label class="reseller-toggle"><input type="checkbox" id="showReseller"> Tampilkan kolom Harga Reseller</label>
@@ -258,7 +268,7 @@ function buildPrompt(){
 ARAHAN VISUAL UTAMA:
 - Identitas visual harus mengikuti jenis produk: software game pihak ketiga, tools gaming, aplikasi modifikasi, software, tools, atau produk digital.
 - Ukuran dasar poster: Instagram Portrait 1080 × 1350 px; jika Premium aktif, gunakan format yang dipilih pada pengaturan Premium.
-- Gunakan dasar warna hitam, ungu neon, violet, dan biru elektrik; aksen warna lain boleh mengikuti identitas game tanpa menghilangkan nuansa gaming.
+- Gunakan palet warna yang dipilih pengguna: ${val("palette")}; terapkan secara konsisten pada latar, pencahayaan, glow, aksen, dan elemen grafis. Jangan memaksakan ungu neon atau biru elektrik jika pengguna memilih palet lain.
 - Untuk software/tools, gunakan mockup laptop atau smartphone, dashboard aplikasi, UI, ikon fitur, grid digital, dan elemen teknologi futuristik. Untuk produk gaming, gunakan arena esports, gaming setup, atau dunia game.
 - Jika menampilkan manusia, pastikan relevan dengan jenis produk. Karakter gamer hanya untuk produk gaming; untuk software/tools, utamakan mockup perangkat dan interface aplikasi.
 - Efek neon, metallic 3D, glowing border, partikel digital, dan pencahayaan sinematik boleh digunakan secara terarah.
@@ -414,6 +424,7 @@ const savedPremiumToken=localStorage.getItem(PREMIUM_TOKEN_KEY);
 setPremium(!!savedPremiumToken);
 verifyPremium(!!savedPremiumToken);
 buildPrompt();
+$("palette").addEventListener("change",buildPrompt);
 $("showReseller").addEventListener("change",syncResellerVisibility);
 $("addPrice").onclick=()=>addPrice("","");
 $("generate").onclick=()=>buildPrompt();
